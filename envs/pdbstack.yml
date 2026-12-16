@@ -11,3 +11,4 @@ dependencies:
   - py3dmol
   - pymol-open-source
   - scipy
+  - seaborn
