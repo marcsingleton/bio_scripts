@@ -10,3 +10,4 @@ dependencies:
   - plotly
   - py3dmol
   - pymol-open-source
+  - scipy
