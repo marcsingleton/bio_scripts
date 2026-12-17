@@ -18,10 +18,10 @@ fastq_to_fasta() {
   program='
   BEGIN {COUNT=0}
   length($0) > 0 {
-    COUNT++
-    if (COUNT % 4 == 1) {print ">" substr($0, 2)}
-    if (COUNT % 4 == 2) {print}
-    if (COUNT % 4 == 0) {COUNT = 0}
+    if (COUNT % 4 == 0) {header = substr($0, 2)}
+    else if (COUNT % 4 == 1) {seq = $0}
+    else if (COUNT % 4 == 3) {print ">" header "\n" seq}
+    COUNT = (COUNT + 1) % 4
   }
   '
 
