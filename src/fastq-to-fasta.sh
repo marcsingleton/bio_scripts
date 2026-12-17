@@ -12,6 +12,21 @@ print_usage() {
   printf "usage: %s [<file>]\n" "${0##*/}" > /dev/stderr
 }
 
+fastq_to_fasta() {
+  local input_file="$1"
+
+  program='
+  BEGIN {COUNT=0}
+  length($0) > 0 {
+    COUNT++
+    if (COUNT % 4 == 1) {print ">" substr($0, 2)}
+    if (COUNT % 4 == 2) {print}
+  }
+  '
+
+  awk "$program" "$input_file"
+}
+
 # Parse args
 while getopts "h" opt; do
   case "$opt" in
@@ -33,14 +48,4 @@ else
   exit 1
 fi
 
-# Parse FASTQ
-program='
-BEGIN {COUNT=0}
-length($0) > 0 {
-  COUNT++
-  if (COUNT % 4 == 1) {print ">" substr($0, 2)}
-  if (COUNT % 4 == 2) {print}
-}
-'
-
-awk "$program" "$input_file"
+fastq_to_fasta "$input_file"
