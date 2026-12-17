@@ -21,6 +21,7 @@ fastq_to_fasta() {
     COUNT++
     if (COUNT % 4 == 1) {print ">" substr($0, 2)}
     if (COUNT % 4 == 2) {print}
+    if (COUNT % 4 == 0) {COUNT = 0}
   }
   '
 
