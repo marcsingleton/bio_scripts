@@ -17,6 +17,20 @@ print_usage() {
   printf "usage: %s [-w <width>] [<file>]\n" "${0##*/}" > /dev/stderr
 }
 
+fasta_to_records() {
+local input_file="$1"
+local sep="${2:-$'\t'}"
+
+# Awk FASTA parsing program
+local program='
+BEGIN {RS=">"; FS="\n"; ORS="\n"; OFS=""}
+NR==1 {next}
+{$1=$1 sep; print}
+'
+
+awk -v sep="$sep" "$program" "$input_file"
+}
+
 print_fasta_record() {
   local header="$1"
   local seq="$2"
@@ -70,16 +84,9 @@ if [ "$width" -lt 1 ]; then
   exit 1
 fi
 
-# Awk FASTA parsing command
-sep=$'\31' # Use unit separator control character to avoid collisions
-program='
-BEGIN {RS=">"; FS="\n"; ORS="\n"; OFS=""}
-NR==1 {next}
-{$1=$1 sep; print}
-'
-
 # Parse records
-exec 3< <(awk -v sep="$sep" "$program" "$input_file") # Open on fd 3
+sep=$'\31' # Use unit separator control character to avoid collisions
+exec 3< <(fasta_to_records "$input_file" "$sep") # Open on fd 3
 IFS="$sep" read -u 3 header1 seq1
 IFS="$sep" read -u 3 header2 seq2
 exec 3>&- # Close fd 3

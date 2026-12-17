@@ -33,6 +33,20 @@ print_usage() {
   printf "usage: %s [-t nucleic|protein] [-w <width>] [<file>]\n" "${0##*/}" > /dev/stderr
 }
 
+fasta_to_records() {
+local input_file="$1"
+local sep="${2:-$'\t'}"
+
+# Awk FASTA parsing program
+local program='
+BEGIN {RS=">"; FS="\n"; ORS="\n"; OFS=""}
+NR==1 {next}
+{$1=$1 sep; print}
+'
+
+awk -v sep="$sep" "$program" "$input_file"
+}
+
 colorize() {
   local seq="$1"
   local -n scheme="$2"
@@ -124,15 +138,8 @@ if [ "$color" -ne 0 -a "$color" -ne 1 ]; then
   exit 1
 fi
 
-# Awk FASTA parsing command
 sep=$'\31' # Use unit separator control character to avoid collisions
-program='
-BEGIN {RS=">"; FS="\n"; ORS="\n"; OFS=""}
-NR==1 {next}
-{$1=$1 sep; print}
-'
-
-IFS=$'\n' read -d '' -a records < <(awk -v sep="$sep" "$program" "$input_file") \
+IFS=$'\n' read -d '' -a records < <(fasta_to_records "$input_file" "$sep") \
   || true # prevents exit from read returning > 0
 
 # Get max lengths
