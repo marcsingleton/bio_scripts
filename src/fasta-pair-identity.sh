@@ -62,7 +62,7 @@ if [ "$width" -lt 1 ]; then
 fi
 
 # Parse records
-sep=$'\31' # Use unit separator control character to avoid collisions
+sep=$'\31'                                       # Use unit separator control character to avoid collisions
 exec 3< <(fasta_to_records "$input_file" "$sep") # Open on fd 3
 IFS="$sep" read -u 3 header1 seq1
 IFS="$sep" read -u 3 header2 seq2

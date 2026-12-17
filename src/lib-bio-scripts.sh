@@ -3,13 +3,13 @@
 fasta_to_records() {
   local input_file="$1"
   local sep="${2:-$'\t'}"
-  
+
   local program='
   BEGIN {RS=">"; FS="\n"; ORS="\n"; OFS=""}
   NR==1 {next}
   {$1=$1 sep; print}
   '
-  
+
   awk -v sep="$sep" "$program" "$input_file"
 }
 
