@@ -4,6 +4,8 @@
 
 # Requires AWK
 
+set -e
+
 source "$(dirname "$0")/lib-bio-scripts.sh"
 
 # Check shell options
