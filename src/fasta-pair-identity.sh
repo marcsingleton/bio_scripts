@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # Interweave FASTA pair with record annotating pairwise identities with |
 

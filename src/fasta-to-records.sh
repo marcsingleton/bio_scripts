@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # Parses FASTA files into delimited records of header and sequence output
 
