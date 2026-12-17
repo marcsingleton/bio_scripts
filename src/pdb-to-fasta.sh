@@ -7,6 +7,8 @@
 
 set -e
 
+source "$(dirname "$0")/lib-bio-scripts.sh"
+
 # Check shell options
 if [ -n "$BASH_VERSION" -a "${BASH_VERSINFO[0]}" -lt 4 ]; then
   printf "%s: Requires minimum Bash version 4 for associative arrays.\n" "${0##*/}" > /dev/stderr
@@ -33,17 +35,6 @@ UNKNOWN_NT=N
 
 print_usage() {
   printf "usage: %s [-m seqres|atom] <[-p <chain_id_prefix>] [-w <width>] [<file>]\n" "${0##*/}" > /dev/stderr
-}
-
-print_fasta_record() {
-  local header="$1"
-  local seq="$2"
-  local width="$3"
-
-  printf ">%s\n" "$header"
-  for ((i = 0; i < ${#seq}; i += width)); do
-    printf "%s\n" "${seq:$i:$width}"
-  done
 }
 
 map_res_names() {

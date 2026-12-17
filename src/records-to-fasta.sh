@@ -4,19 +4,10 @@
 
 set -e
 
+source "$(dirname "$0")/lib-bio-scripts.sh"
+
 print_usage() {
   printf "usage: %s [-d <delimiter>] [-w <width>] [<file>]\n" "${0##*/}" > /dev/stderr
-}
-
-print_fasta_record() {
-  local header="$1"
-  local seq="$2"
-  local width="$3"
-
-  printf ">%s\n" "$header"
-  for ((i = 0; i < ${#seq}; i += width)); do
-    printf "%s\n" "${seq:i:$width}"
-  done
 }
 
 # Default args

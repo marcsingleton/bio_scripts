@@ -4,6 +4,8 @@
 
 # Requires AWK
 
+source "$(dirname "$0")/lib-bio-scripts.sh"
+
 # Check shell options
 if [ -z "$BASH" ]; then
   printf "%s: This script is not supported for non-Bash shells.\n" "${0##*/}" > /dev/stderr
@@ -31,20 +33,6 @@ RESET=$'\e[0m'
 
 print_usage() {
   printf "usage: %s [-t nucleic|protein] [-w <width>] [<file>]\n" "${0##*/}" > /dev/stderr
-}
-
-fasta_to_records() {
-local input_file="$1"
-local sep="${2:-$'\t'}"
-
-# Awk FASTA parsing program
-local program='
-BEGIN {RS=">"; FS="\n"; ORS="\n"; OFS=""}
-NR==1 {next}
-{$1=$1 sep; print}
-'
-
-awk -v sep="$sep" "$program" "$input_file"
 }
 
 colorize() {
